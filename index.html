@@ -1,0 +1,825 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#111310">
+    <meta name="description" content="Become 1% better every day.">
+
+    <title>1% Better — Personal Growth</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Chart.js will be used by Claude -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- =================================
+         SIDEBAR
+    ================================== -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">1</div>
+
+            <div class="brand-text">
+                <h1>1% Better<span>.</span></h1>
+                <p>PERSONAL GROWTH</p>
+            </div>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <button class="nav-link active" data-page="home">
+                <span class="nav-icon">⌂</span>
+                <span>Overview</span>
+            </button>
+
+            <button class="nav-link" data-page="habits">
+                <span class="nav-icon">◷</span>
+                <span>Daily habits</span>
+            </button>
+
+            <button class="nav-link" data-page="mood">
+                <span class="nav-icon">☻</span>
+                <span>Mood tracker</span>
+            </button>
+
+            <button class="nav-link" data-page="sleep">
+                <span class="nav-icon">☾</span>
+                <span>Sleep tracker</span>
+            </button>
+
+            <button class="nav-link" data-page="stats">
+                <span class="nav-icon">▥</span>
+                <span>Statistics</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-quote">
+                <div class="quote-symbol">✦</div>
+
+                <p>Small steps every day lead to big changes.</p>
+
+                <span>YOUR DAILY REMINDER</span>
+            </div>
+
+            <div class="sidebar-profile">
+                <div class="avatar">Y</div>
+
+                <div class="profile-info">
+                    <strong>Your journey</strong>
+                    <span>Keep improving</span>
+                </div>
+
+                <span class="profile-menu">···</span>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =================================
+         MAIN CONTENT
+    ================================== -->
+
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                <span>Workspace</span>
+                <span class="breadcrumb-separator">/</span>
+                <strong id="current-page-title">Overview</strong>
+            </div>
+
+            <div class="topbar-right">
+                <div class="today-date" id="current-date">
+                    TODAY
+                </div>
+
+                <div class="top-avatar">Y</div>
+            </div>
+
+        </header>
+
+
+        <!-- =================================
+             OVERVIEW PAGE
+        ================================== -->
+
+        <section class="page active" id="home">
+
+            <div class="page-heading">
+
+                <div>
+                    <p class="eyebrow">YOUR PERSONAL JOURNEY</p>
+
+                    <h2>Good day<span>.</span></h2>
+
+                    <p class="page-description">
+                        Become a little better than yesterday.
+                    </p>
+                </div>
+
+                <div class="date-badge" id="today-label">
+                    TODAY'S OVERVIEW
+                </div>
+
+            </div>
+
+
+            <!-- MAIN PROGRESS -->
+
+            <div class="overview-grid">
+
+                <article class="card main-progress-card">
+
+                    <div class="card-top">
+                        <div>
+                            <p class="card-label">DAILY PROGRESS</p>
+                            <h3>Today's achievements</h3>
+                        </div>
+
+                        <span class="card-icon">✦</span>
+                    </div>
+
+                    <div class="progress-content">
+
+                        <div class="progress-ring" id="daily-progress-ring">
+                            <div class="ring-inner">
+                                <strong id="progress-number">0%</strong>
+                                <span>COMPLETED</span>
+                            </div>
+                        </div>
+
+                        <div class="progress-details">
+
+                            <h4 id="progress-fraction">0 / 8</h4>
+
+                            <p>Habits completed today</p>
+
+                            <div class="progress-track">
+                                <div class="progress-fill" id="progress-fill"></div>
+                            </div>
+
+                            <span class="progress-caption" id="progress-description">
+                                Your journey starts today.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- STREAK CARD -->
+
+                <article class="card streak-card">
+
+                    <div class="card-top">
+                        <p class="card-label">CURRENT STREAK</p>
+                        <span class="card-icon">♨</span>
+                    </div>
+
+                    <div class="streak-number" id="current-streak">
+                        0 <span>days</span>
+                    </div>
+
+                    <p class="muted-text">
+                        Keep your consistency alive.
+                    </p>
+
+                    <div class="streak-footer">
+                        <span>✦</span>
+                        Every day counts.
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- DAILY HABITS -->
+
+            <div class="section-header">
+
+                <div>
+                    <p class="eyebrow">BUILD YOUR DISCIPLINE</p>
+                    <h3>Daily habits</h3>
+                </div>
+
+                <button class="text-button" data-page-link="habits">
+                    View all habits →
+                </button>
+
+            </div>
+
+
+            <article class="card habits-card">
+
+                <div class="habits-card-header">
+                    <span>YOUR ROUTINE</span>
+                    <span id="habits-count">0 / 8 COMPLETED</span>
+                </div>
+
+                <div class="habit-list" id="task-list">
+
+                    <!-- Claude: render daily habits here -->
+
+                </div>
+
+            </article>
+
+
+            <!-- BOTTOM DASHBOARD GRID -->
+
+            <div class="dashboard-grid">
+
+                <!-- MOOD SUMMARY -->
+
+                <article class="card summary-card">
+
+                    <div class="card-top">
+                        <div>
+                            <p class="card-label">YOUR WELLBEING</p>
+                            <h3>Today's mood</h3>
+                        </div>
+
+                        <button class="small-arrow" data-page-link="mood">↗</button>
+                    </div>
+
+                    <div class="mood-summary" id="mood-summary">
+                        <div class="mood-emoji" id="today-mood-emoji">☻</div>
+
+                        <div>
+                            <strong id="today-mood-label">Not recorded</strong>
+                            <p class="muted-text">How are you feeling?</p>
+                        </div>
+                    </div>
+
+                    <div class="summary-footer">
+                        Track your emotions every day.
+                    </div>
+
+                </article>
+
+
+                <!-- SLEEP SUMMARY -->
+
+                <article class="card summary-card">
+
+                    <div class="card-top">
+                        <div>
+                            <p class="card-label">RECOVERY</p>
+                            <h3>Last night's sleep</h3>
+                        </div>
+
+                        <button class="small-arrow" data-page-link="sleep">↗</button>
+                    </div>
+
+                    <div class="sleep-summary">
+
+                        <div>
+                            <strong id="last-sleep-duration">--h --m</strong>
+                            <p class="muted-text">Sleep duration</p>
+                        </div>
+
+                        <span class="sleep-icon">☾</span>
+
+                    </div>
+
+                    <div class="summary-footer">
+                        Rest is part of progress.
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- WEEKLY OVERVIEW -->
+
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">YOUR CONSISTENCY</p>
+                    <h3>This week</h3>
+                </div>
+            </div>
+
+            <article class="card weekly-card">
+
+                <div class="card-top">
+                    <div>
+                        <p class="card-label">WEEKLY COMPLETION RATE</p>
+                        <h3>Your weekly progress</h3>
+                    </div>
+
+                    <strong class="chart-main-value" id="weekly-progress">0%</strong>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="weekly-chart"></canvas>
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- =================================
+             HABITS PAGE
+        ================================== -->
+
+        <section class="page" id="habits">
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">CONSISTENCY IS EVERYTHING</p>
+                    <h2>Daily habits<span>.</span></h2>
+                    <p class="page-description">
+                        Build routines that shape your future.
+                    </p>
+                </div>
+
+                <button class="primary-button" id="add-habit-button">
+                    + Add habit
+                </button>
+            </div>
+
+
+            <div class="stats-row">
+
+                <article class="card mini-stat">
+                    <span>ACTIVE HABITS</span>
+                    <strong id="active-habits-count">8</strong>
+                </article>
+
+                <article class="card mini-stat">
+                    <span>COMPLETED TODAY</span>
+                    <strong id="completed-habits-count">0</strong>
+                </article>
+
+                <article class="card mini-stat">
+                    <span>SUCCESS RATE</span>
+                    <strong id="habit-success-rate">0%</strong>
+                </article>
+
+            </div>
+
+
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">YOUR DAILY ROUTINE</p>
+                    <h3>All habits</h3>
+                </div>
+            </div>
+
+            <article class="card habits-card">
+
+                <div class="habits-card-header">
+                    <span>HABIT NAME</span>
+                    <span>DAILY STATUS</span>
+                </div>
+
+                <div id="all-habits-list" class="habit-list">
+                    <!-- Claude: all habits -->
+                </div>
+
+            </article>
+
+
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">YOUR HISTORY</p>
+                    <h3>30-day overview</h3>
+                </div>
+            </div>
+
+            <article class="card calendar-card">
+
+                <div class="calendar-header">
+                    <h3 id="calendar-month">Monthly progress</h3>
+                    <span>LAST 30 DAYS</span>
+                </div>
+
+                <div id="habit-calendar" class="calendar-grid">
+                    <!-- Claude: calendar cells -->
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- =================================
+             MOOD TRACKER PAGE
+        ================================== -->
+
+        <section class="page" id="mood">
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">UNDERSTAND YOURSELF</p>
+                    <h2>Mood tracker<span>.</span></h2>
+                    <p class="page-description">
+                        Take a moment to understand how you feel.
+                    </p>
+                </div>
+            </div>
+
+
+            <article class="card mood-input-card">
+
+                <p class="card-label">DAILY CHECK-IN</p>
+
+                <h3>How are you feeling today?</h3>
+
+                <p class="muted-text">
+                    There is no right or wrong answer.
+                </p>
+
+                <div class="mood-options" id="mood-options">
+
+                    <button class="mood-option" data-mood="great">
+                        <span>😄</span>
+                        <small>Great</small>
+                    </button>
+
+                    <button class="mood-option" data-mood="good">
+                        <span>🙂</span>
+                        <small>Good</small>
+                    </button>
+
+                    <button class="mood-option" data-mood="neutral">
+                        <span>😐</span>
+                        <small>Neutral</small>
+                    </button>
+
+                    <button class="mood-option" data-mood="sad">
+                        <span>😔</span>
+                        <small>Sad</small>
+                    </button>
+
+                    <button class="mood-option" data-mood="bad">
+                        <span>😣</span>
+                        <small>Bad</small>
+                    </button>
+
+                </div>
+
+
+                <div class="mood-extra-grid">
+
+                    <div class="input-group">
+                        <label for="motivation-level">
+                            Motivation level
+                        </label>
+
+                        <input
+                            type="range"
+                            id="motivation-level"
+                            min="0"
+                            max="10"
+                            value="5"
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <label for="stress-level">
+                            Stress level
+                        </label>
+
+                        <input
+                            type="range"
+                            id="stress-level"
+                            min="0"
+                            max="10"
+                            value="5"
+                        >
+                    </div>
+
+                </div>
+
+
+                <div class="input-group">
+                    <label for="mood-note">Daily reflection</label>
+
+                    <textarea
+                        id="mood-note"
+                        placeholder="Write something about your day..."
+                    ></textarea>
+                </div>
+
+                <button class="primary-button" id="save-mood-button">
+                    Save today's mood
+                </button>
+
+            </article>
+
+
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">EMOTIONAL WELLBEING</p>
+                    <h3>Mood evolution</h3>
+                </div>
+            </div>
+
+            <article class="card chart-card">
+
+                <div class="card-top">
+                    <div>
+                        <p class="card-label">YOUR MOOD HISTORY</p>
+                        <h3>Last 30 days</h3>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="mood-chart"></canvas>
+                </div>
+
+            </article>
+
+
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">YOUR JOURNAL</p>
+                    <h3>Mood history</h3>
+                </div>
+            </div>
+
+            <article class="card history-card" id="mood-history">
+                <!-- Claude: mood history -->
+            </article>
+
+        </section>
+
+
+        <!-- =================================
+             SLEEP TRACKER PAGE
+        ================================== -->
+
+        <section class="page" id="sleep">
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">REST. RECOVER. REPEAT.</p>
+                    <h2>Sleep tracker<span>.</span></h2>
+                    <p class="page-description">
+                        Better recovery starts with better sleep.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="stats-row">
+
+                <article class="card mini-stat">
+                    <span>LAST NIGHT</span>
+                    <strong id="sleep-last-night">--h</strong>
+                </article>
+
+                <article class="card mini-stat">
+                    <span>WEEKLY AVERAGE</span>
+                    <strong id="sleep-week-average">--h</strong>
+                </article>
+
+                <article class="card mini-stat">
+                    <span>MONTHLY AVERAGE</span>
+                    <strong id="sleep-month-average">--h</strong>
+                </article>
+
+            </div>
+
+
+            <article class="card sleep-input-card">
+
+                <p class="card-label">DAILY SLEEP LOG</p>
+
+                <h3>Record your sleep</h3>
+
+                <div class="sleep-input-grid">
+
+                    <div class="input-group">
+                        <label for="bedtime">Bedtime</label>
+                        <input type="time" id="bedtime" value="23:00">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="wake-time">Wake up</label>
+                        <input type="time" id="wake-time" value="07:00">
+                    </div>
+
+                </div>
+
+                <div class="input-group">
+                    <label for="sleep-quality">Sleep quality</label>
+
+                    <select id="sleep-quality">
+                        <option value="5">Excellent</option>
+                        <option value="4">Good</option>
+                        <option value="3" selected>Average</option>
+                        <option value="2">Poor</option>
+                        <option value="1">Very poor</option>
+                    </select>
+                </div>
+
+                <button class="primary-button" id="save-sleep-button">
+                    Save sleep record
+                </button>
+
+            </article>
+
+
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">YOUR RECOVERY</p>
+                    <h3>Sleep evolution</h3>
+                </div>
+            </div>
+
+            <article class="card chart-card">
+
+                <div class="card-top">
+                    <div>
+                        <p class="card-label">SLEEP DURATION</p>
+                        <h3>Last 30 days</h3>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="sleep-chart"></canvas>
+                </div>
+
+            </article>
+
+
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">SLEEP JOURNAL</p>
+                    <h3>Recent records</h3>
+                </div>
+            </div>
+
+            <article class="card history-card" id="sleep-history">
+                <!-- Claude: sleep history -->
+            </article>
+
+        </section>
+
+
+        <!-- =================================
+             STATISTICS PAGE
+        ================================== -->
+
+        <section class="page" id="stats">
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">MEASURE YOUR GROWTH</p>
+                    <h2>Statistics<span>.</span></h2>
+                    <p class="page-description">
+                        Every small improvement adds up.
+                    </p>
+                </div>
+
+                <div class="date-badge">YOUR ANALYTICS</div>
+            </div>
+
+
+            <div class="stats-row">
+
+                <article class="card mini-stat">
+                    <span>OVERALL SUCCESS</span>
+                    <strong id="overall-success">0%</strong>
+                </article>
+
+                <article class="card mini-stat">
+                    <span>TOTAL COMPLETIONS</span>
+                    <strong id="total-completions">0</strong>
+                </article>
+
+                <article class="card mini-stat">
+                    <span>BEST STREAK</span>
+                    <strong id="best-streak">0 days</strong>
+                </article>
+
+            </div>
+
+
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">LONG-TERM PROGRESS</p>
+                    <h3>Consistency overview</h3>
+                </div>
+            </div>
+
+            <article class="card chart-card">
+
+                <div class="card-top">
+                    <div>
+                        <p class="card-label">DAILY COMPLETION RATE</p>
+                        <h3>Habit performance</h3>
+                    </div>
+
+                    <span class="chart-tag">30 DAYS</span>
+                </div>
+
+                <div class="chart-container large-chart">
+                    <canvas id="statistics-chart"></canvas>
+                </div>
+
+            </article>
+
+
+            <div class="analytics-grid">
+
+                <article class="card chart-card">
+
+                    <div class="card-top">
+                        <div>
+                            <p class="card-label">WELLBEING</p>
+                            <h3>Mood distribution</h3>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="mood-distribution-chart"></canvas>
+                    </div>
+
+                </article>
+
+
+                <article class="card chart-card">
+
+                    <div class="card-top">
+                        <div>
+                            <p class="card-label">RECOVERY</p>
+                            <h3>Sleep consistency</h3>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="sleep-consistency-chart"></canvas>
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">YOUR PERFORMANCE</p>
+                    <h3>Habit breakdown</h3>
+                </div>
+            </div>
+
+            <article class="card history-card" id="habit-statistics">
+                <!-- Claude: habit performance breakdown -->
+            </article>
+
+        </section>
+
+
+        <!-- =================================
+             FOOTER
+        ================================== -->
+
+        <footer class="app-footer">
+            <span>1% BETTER</span>
+            <span>PROGRESS OVER PERFECTION.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- Application logic managed by Claude -->
+<script src="script.js"></script>
+
+</body>
+</html>
