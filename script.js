@@ -25,7 +25,8 @@
         habits: 'Habitudes du jour',
         mood: 'Suivi d’humeur',
         sleep: 'Suivi du sommeil',
-        stats: 'Statistiques'
+        stats: 'Statistiques',
+        schedule: 'Emploi du temps'
     };
 
     const MOODS = {

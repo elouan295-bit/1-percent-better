@@ -1,0 +1,42 @@
+/* Emploi du temps — réutilise les variables du design system (style.css) */
+.sch-bar{display:flex;align-items:center;gap:8px;margin:4px 0 12px;flex-wrap:wrap}
+.sch-bar strong{flex:1;min-width:150px;text-align:center;font-family:var(--font-heading);font-size:15px;text-transform:capitalize}
+.sch-btn{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-small);padding:8px 13px;font:600 13px var(--font-main);cursor:pointer}
+.sch-btn:hover{background:var(--surface-hover);border-color:var(--sage-dark)}
+.sch-legend{display:flex;gap:14px;font-size:12px;color:var(--text-secondary);margin-bottom:12px;flex-wrap:wrap}
+.sch-legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;background:var(--c)}
+.sch-wrap{padding:0;overflow:auto;max-height:calc(100vh - 250px);-webkit-overflow-scrolling:touch}
+.sch-grid{display:grid;grid-template-columns:40px repeat(7,minmax(92px,1fr));min-width:700px}
+.sch-corner,.sch-dh{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--border)}
+.sch-dh{display:flex;flex-direction:column;align-items:center;padding:8px 0;font-size:11px;color:var(--muted);text-transform:uppercase;border-left:1px solid var(--border)}
+.sch-dh b{font:700 17px var(--font-heading);color:var(--text)}
+.sch-dh.today b{color:var(--bg);background:var(--sage);border-radius:50%;width:28px;height:28px;display:grid;place-items:center}
+.sch-hours{position:sticky;left:0;z-index:4;background:var(--surface)}
+.sch-hours span{display:block;font-size:10px;color:var(--muted);text-align:right;padding:0 6px;transform:translateY(-6px)}
+.sch-col{position:relative;border-left:1px solid var(--border);cursor:pointer;background:repeating-linear-gradient(to bottom,transparent 0 51px,var(--border) 51px 52px)}
+.sch-ev{position:absolute;overflow:hidden;border-radius:8px;padding:4px 6px;font-size:11px;line-height:1.25;color:var(--text);background:color-mix(in srgb,var(--c) 22%,var(--surface));border-left:3px solid var(--c);cursor:pointer}
+.sch-ev b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.sch-ev small{display:block;color:var(--text-secondary);font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sch-ev.goal{border-style:dashed;border-left-style:solid}
+.sch-ev.goal b{padding-left:20px}
+.sch-ev.done b{text-decoration:line-through;opacity:.6}
+.sch-check{position:absolute;left:5px;top:4px;width:15px;height:15px;border-radius:50%;border:1.5px solid var(--c);background:none;color:var(--bg);font-size:10px;line-height:1;cursor:pointer}
+.sch-ev.done .sch-check{background:var(--c)}
+.sch-now{position:absolute;left:0;right:0;height:2px;background:var(--danger);z-index:3;pointer-events:none}
+.sch-modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}
+.sch-modal[hidden]{display:none}
+.sch-box{width:100%;max-width:420px;max-height:92vh;overflow:auto;background:var(--surface);border:1px solid var(--border-light);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:10px}
+.sch-box h3{font-family:var(--font-heading);font-size:17px}
+.sch-box label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--text-secondary);text-transform:uppercase}
+.sch-box input,.sch-box select,.sch-box textarea{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-small);padding:9px;font:14px var(--font-main);text-transform:none;width:100%}
+.sch-box input[type=color]{height:38px;padding:3px}
+.sch-row{display:flex;gap:8px}.sch-row>*{flex:1}
+.sch-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+#f-err{color:var(--danger);font-size:12px;min-height:0}
+#f-info p{margin:4px 0;font-size:14px}
+.sch-modal [data-only]{display:none}
+.sch-modal[data-t=goal] [data-only~=goal],.sch-modal[data-t=custom] [data-only~=custom],.sch-modal[data-t=course] [data-only~=course],.sch-modal:not([data-t=course]) [data-only~=edit]{display:flex}
+.sch-modal[data-t=goal] [data-only~=goal],.sch-modal[data-t=course] [data-only~=course]{flex-direction:column}
+.sch-modal[data-t=course] [data-only~=edit]{display:none}
+@media (max-width:700px){.sch-wrap{max-height:calc(100vh - 290px)}.sch-grid{min-width:640px}.sch-actions .sch-btn,.sch-actions .primary-button{flex:1}}
+.sch-modal [hidden]{display:none!important}

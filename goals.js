@@ -10,7 +10,7 @@
 
     let data = { days: {} };
     try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.days) data = s; } catch (e) {}
-    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} };
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} window.dispatchEvent(new Event('opb:goals')); };
     const day = () => (data.days[todayKey()] ||= { goals: [], water: 0, next: 1 });
 
     function render() {
@@ -59,5 +59,10 @@
     $('goal-add').onclick = () => add($('goal-input').value);
     $('goal-input').onkeydown = e => { if (e.key === 'Enter') add(e.target.value); };
     document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });
+    // API utilisée par l'emploi du temps (schedule.js) : lecture + coche d'un objectif d'un jour donné
+    window.OPBGoals = {
+        list: k => ((data.days[k] || {}).goals || []).map(g => ({ id: g.id, text: g.text, done: g.done })),
+        toggle: (k, id) => { const g = ((data.days[k] || {}).goals || []).find(x => x.id === id); if (g) { g.done = !g.done; save(); render(); } }
+    };
     render();
 })();

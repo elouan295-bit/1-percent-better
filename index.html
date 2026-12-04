@@ -11,6 +11,7 @@
     <title>1% Better — Développement personnel</title>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="schedule.css">
 
     <!-- Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,6 +53,11 @@
             <button class="nav-link" data-page="habits">
                 <span class="nav-icon">◷</span>
                 <span>Habitudes du jour</span>
+            </button>
+
+            <button class="nav-link" data-page="schedule">
+                <span class="nav-icon">▦</span>
+                <span>Planning</span>
             </button>
 
             <button class="nav-link" data-page="mood">
@@ -467,6 +473,31 @@
              MOOD TRACKER PAGE
         ================================== -->
 
+        <section class="page" id="schedule">
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">ORGANISE TES JOURNÉES</p>
+                    <h2>Emploi du temps<span>.</span></h2>
+                    <p class="page-description">Tes cours GRP6, tes objectifs et tes activités au même endroit.</p>
+                </div>
+                <button class="primary-button" id="sch-add">+ Ajouter</button>
+            </div>
+
+            <div class="sch-bar">
+                <button class="sch-btn" id="sch-prev" aria-label="Semaine précédente">‹</button>
+                <strong id="sch-range"></strong>
+                <button class="sch-btn" id="sch-next" aria-label="Semaine suivante">›</button>
+                <button class="sch-btn" id="sch-today">Aujourd’hui</button>
+            </div>
+            <div class="sch-legend">
+                <span><i style="--c:#7FA3C7"></i>Cours</span><span><i style="--c:#A5C9A9"></i>Objectifs</span><span><i style="--c:#B79BD6"></i>Activités</span>
+            </div>
+
+            <article class="card sch-wrap"><div class="sch-grid" id="sch-grid"></div></article>
+
+        </section>
+
         <section class="page" id="mood">
 
             <div class="page-heading">
@@ -848,8 +879,31 @@
 
 
 <!-- Application logic managed by Claude -->
+<div class="sch-modal" id="sch-modal" hidden>
+    <div class="sch-box">
+        <h3 id="f-head"></h3>
+        <div id="f-info" data-only="course"></div>
+        <label data-only="edit">Type<select id="f-type"><option value="custom">Activité</option><option value="goal">Objectif de l’accueil</option></select></label>
+        <label data-only="goal">Objectif<select id="f-goal"></select></label>
+        <label data-only="custom">Nom<input id="f-title" maxlength="60" placeholder="Salle, courses, repos…"></label>
+        <label data-only="edit">Date<input id="f-date" type="date"></label>
+        <div class="sch-row" data-only="edit"><label>Début<input id="f-start" type="time"></label><label>Fin<input id="f-end" type="time"></label></div>
+        <div class="sch-row" data-only="custom"><label>Catégorie<select id="f-cat"></select></label><label>Couleur<input id="f-color" type="color"></label></div>
+        <label data-only="custom">Description<textarea id="f-desc" rows="2" placeholder="Facultatif"></textarea></label>
+        <p id="f-err"></p>
+        <div class="sch-actions">
+            <button class="sch-btn" id="f-del" hidden>Supprimer</button>
+            <button class="sch-btn" id="f-hide" data-only="course">Masquer ce cours</button>
+            <button class="sch-btn" id="f-cancel">Annuler</button>
+            <button class="primary-button" id="f-save" data-only="edit">Enregistrer</button>
+        </div>
+    </div>
+</div>
+
 <script src="script.js"></script>
 <script src="goals.js"></script>
+<script src="schedule-data.js"></script>
+<script src="schedule.js"></script>
 
 </body>
 </html>
