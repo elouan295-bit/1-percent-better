@@ -5,7 +5,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="theme-color" content="#111310">
+    <meta name="theme-color" content="#12130F">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="1% Better">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <meta name="description" content="Deviens 1 % meilleur chaque jour.">
 
     <title>1% Better — Développement personnel</title>
@@ -19,7 +25,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Chart.js will be used by Claude -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="vendor/chart.umd.js"></script>
 </head>
 
 <body>
@@ -861,6 +867,23 @@
                 <!-- Claude: habit performance breakdown -->
             </article>
 
+            <div class="section-header">
+                <div>
+                    <p class="eyebrow">TES DONNÉES</p>
+                    <h3>Sauvegarde</h3>
+                </div>
+            </div>
+
+            <article class="card">
+                <p class="muted-text">Tes données restent sur cet appareil. Exporte-les régulièrement. Sur iPhone, l’app installée a son propre stockage : importes-y ton fichier.</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 10px">
+                    <button class="primary-button" id="export-data">Exporter mes données</button>
+                    <button class="primary-button" id="import-data">Importer un fichier</button>
+                    <input type="file" id="import-file" accept="application/json,.json" hidden>
+                </div>
+                <span class="muted-text" id="backup-status"></span>
+            </article>
+
         </section>
 
 
@@ -900,10 +923,12 @@
     </div>
 </div>
 
+<script src="store.js"></script>
 <script src="script.js"></script>
 <script src="goals.js"></script>
 <script src="schedule-data.js"></script>
 <script src="schedule.js"></script>
+<script>if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));</script>
 
 </body>
 </html>

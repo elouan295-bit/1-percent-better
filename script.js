@@ -11,7 +11,8 @@
        1. CONFIGURATION
     ===================================================== */
 
-    const STORAGE_KEY = 'onePercentBetter.v1';
+    if (window.Store) Store.load();   // migre v1 → v2 si besoin, sans toucher à l'ancienne clé
+    const STORAGE_KEY = window.Store ? Store.key() : 'onePercentBetter.v1';
 
     const CALENDAR_DAYS = 30;     // calendrier + graphiques mensuels
     const WEEK_DAYS = 7;          // graphique et moyennes hebdomadaires
@@ -161,7 +162,8 @@
     function createDefaultState() {
         const today = todayKey();
         return {
-            version: 1,
+            version: 2,
+            ...(window.Store ? Store.emptyCollections() : {}),
             habits: DEFAULT_HABITS.map(h => ({ ...h, createdAt: today, deletedAt: null })),
             completions: {},   // { "2026-12-03": ["habitId", ...] }
             moods: {},         // { "2026-12-03": { mood, motivation, stress, note } }
@@ -200,7 +202,8 @@
                     deletedAt: typeof h.deletedAt === 'string' ? h.deletedAt : null
                 }));
             return frenchifyDefaults({
-                version: 1,
+                ...data,
+                version: 2,
                 habits,
                 completions: isPlainObject(data.completions) ? data.completions : {},
                 moods: isPlainObject(data.moods) ? data.moods : {},
