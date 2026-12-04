@@ -1,4 +1,3 @@
-
 /* =========================================
    1% BETTER — DARK SAGE DESIGN SYSTEM
    Visual layer only
@@ -1518,3 +1517,27 @@ select:focus-visible {
     }
 
 }
+
+
+/* =========================================
+   OBJECTIFS DU JOUR + HYDRATATION
+========================================= */
+
+.goals-card { display: flex; flex-direction: column; gap: 14px; }
+.goals-list { display: flex; flex-direction: column; gap: 8px; }
+.goal-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius-small); cursor: pointer; user-select: none; }
+.goal-item .goal-box { width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--muted); flex: none; display: grid; place-items: center; font-size: .8rem; color: transparent; transition: .15s; }
+.goal-item.done .goal-box { background: var(--sage); border-color: var(--sage); color: var(--bg); }
+.goal-item .goal-text { flex: 1; word-break: break-word; }
+.goal-item.done .goal-text { text-decoration: line-through; color: var(--muted); }
+.goal-item .goal-del { background: none; border: 0; color: var(--muted); font-size: 1rem; padding: 4px 8px; cursor: pointer; }
+.goals-empty { color: var(--muted); font-size: .9rem; padding: 4px 2px; }
+.goals-add { display: flex; gap: 8px; }
+.goals-add input { flex: 1; min-width: 0; background: var(--bg); color: var(--text); border: 1px solid var(--border-light); border-radius: var(--radius-small); padding: 11px 12px; font: inherit; font-size: 16px; }
+.goal-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.goal-chip { background: var(--bg); color: var(--text-secondary); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: .8rem; cursor: pointer; }
+.goal-chip:hover { border-color: var(--sage-dark); color: var(--text); }
+.water-block { border-top: 1px solid var(--border); padding-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.water-glasses { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+.water-glasses button { aspect-ratio: 1; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-soft); font-size: 1.05rem; cursor: pointer; opacity: .35; transition: .15s; }
+.water-glasses button.on { opacity: 1; border-color: var(--sage-dark); background: var(--sage-transparent); }

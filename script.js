@@ -21,38 +21,42 @@
     const MAX_DESC_LENGTH = 70;
 
     const PAGES = {
-        home: 'Overview',
-        habits: 'Daily habits',
-        mood: 'Mood tracker',
-        sleep: 'Sleep tracker',
-        stats: 'Statistics'
+        home: 'Vue d’ensemble',
+        habits: 'Habitudes du jour',
+        mood: 'Suivi d’humeur',
+        sleep: 'Suivi du sommeil',
+        stats: 'Statistiques'
     };
 
     const MOODS = {
-        great:   { label: 'Great',   emoji: '😄', value: 5 },
-        good:    { label: 'Good',    emoji: '🙂', value: 4 },
-        neutral: { label: 'Neutral', emoji: '😐', value: 3 },
-        sad:     { label: 'Sad',     emoji: '😔', value: 2 },
-        bad:     { label: 'Bad',     emoji: '😣', value: 1 }
+        great:   { label: 'Super',   emoji: '😄', value: 5 },
+        good:    { label: 'Bien',    emoji: '🙂', value: 4 },
+        neutral: { label: 'Neutre', emoji: '😐', value: 3 },
+        sad:     { label: 'Triste',     emoji: '😔', value: 2 },
+        bad:     { label: 'Mauvais',     emoji: '😣', value: 1 }
     };
 
     const MOOD_BY_VALUE = {};
     Object.keys(MOODS).forEach(key => { MOOD_BY_VALUE[MOODS[key].value] = { key, ...MOODS[key] }; });
 
-    const SLEEP_QUALITY = { 5: 'Excellent', 4: 'Good', 3: 'Average', 2: 'Poor', 1: 'Very poor' };
+    const SLEEP_QUALITY = { 5: 'Excellent', 4: 'Bien', 3: 'Moyen', 2: 'Mauvais', 1: 'Très mauvais' };
 
     const HABIT_ICONS = ['☀', '◉', '♨', '✎', '☘', '♡', '✦', '⚑', '♪', '◆', '☾', '▥'];
 
     const DEFAULT_HABITS = [
-        { id: 'default-wake',     name: 'Wake up early',  description: 'Start the day with intention', icon: '☀' },
-        { id: 'default-water',    name: 'Drink water',    description: 'Stay hydrated — 2 litres',     icon: '◉' },
-        { id: 'default-exercise', name: 'Exercise',       description: 'Move your body for 30 minutes', icon: '♨' },
-        { id: 'default-read',     name: 'Read',           description: 'Read at least 10 pages',       icon: '✎' },
-        { id: 'default-meditate', name: 'Meditate',       description: 'Take 10 quiet minutes',        icon: '☘' },
-        { id: 'default-meal',     name: 'Healthy meal',   description: 'Eat something nourishing',     icon: '♡' },
-        { id: 'default-learn',    name: 'Learn something', description: 'Study or practise a skill',   icon: '✦' },
-        { id: 'default-plan',     name: 'Plan tomorrow',  description: 'Prepare your next day',        icon: '⚑' }
+        { id: 'default-wake',     name: 'Se lever tôt',  description: 'Commencer la journée avec une intention', icon: '☀' },
+        { id: 'default-water',    name: 'Boire de l’eau',    description: 'Rester hydraté — 2 litres',     icon: '◉' },
+        { id: 'default-exercise', name: 'Faire du sport',       description: 'Bouger 30 minutes', icon: '♨' },
+        { id: 'default-read',     name: 'Lire',           description: 'Lire au moins 10 pages',       icon: '✎' },
+        { id: 'default-meditate', name: 'Méditer',       description: 'Prendre 10 minutes au calme',        icon: '☘' },
+        { id: 'default-meal',     name: 'Repas sain',   description: 'Manger quelque chose de nourrissant',     icon: '♡' },
+        { id: 'default-learn',    name: 'Apprendre',        description: 'Étudier ou pratiquer une compétence',   icon: '✦' },
+        { id: 'default-plan',     name: 'Planifier demain',  description: 'Préparer ta prochaine journée',        icon: '⚑' }
     ];
+
+
+    const EN_TO_FR = { 'Wake up early':['Se lever tôt','Commencer la journée avec une intention'], 'Drink water':['Boire de l’eau','Rester hydraté — 2 litres'], 'Exercise':['Faire du sport','Bouger 30 minutes'], 'Read':['Lire','Lire au moins 10 pages'], 'Meditate':['Méditer','Prendre 10 minutes au calme'], 'Healthy meal':['Repas sain','Manger quelque chose de nourrissant'], 'Learn something':['Apprendre','Étudier ou pratiquer une compétence'], 'Plan tomorrow':['Planifier demain','Préparer ta prochaine journée'] };
+    const frenchifyDefaults = d => { (d.habits || []).forEach(h => { if (String(h.id).startsWith('default-') && EN_TO_FR[h.name]) { h.description = EN_TO_FR[h.name][1]; h.name = EN_TO_FR[h.name][0]; } }); return d; };
 
     const COLORS = {
         sage: '#A5C9A9',
@@ -108,13 +112,13 @@
     };
 
     const fmtLong = key =>
-        fromKey(key).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+        fromKey(key).toLocaleDateString('fr-FR', { weekday: 'short', month: 'short', day: 'numeric' });
 
     const fmtShort = key =>
-        fromKey(key).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        fromKey(key).toLocaleDateString('fr-FR', { month: 'short', day: 'numeric' });
 
     const fmtWeekday = key =>
-        fromKey(key).toLocaleDateString('en-US', { weekday: 'short' });
+        fromKey(key).toLocaleDateString('fr-FR', { weekday: 'short' });
 
     const fmtDuration = minutes => {
         if (minutes === null || minutes === undefined || isNaN(minutes)) return '--h --m';
@@ -122,7 +126,7 @@
         return `${Math.floor(total / 60)}h ${pad(total % 60)}m`;
     };
 
-    const plural = (n, one, many) => (n === 1 ? one : many);
+    const plural = (n, one, many) => (n < 2 ? one : many);
 
     const escapeHtml = value =>
         String(value ?? '').replace(/[&<>"']/g, c => (
@@ -194,13 +198,13 @@
                     createdAt: typeof h.createdAt === 'string' ? h.createdAt : today,
                     deletedAt: typeof h.deletedAt === 'string' ? h.deletedAt : null
                 }));
-            return {
+            return frenchifyDefaults({
                 version: 1,
                 habits,
                 completions: isPlainObject(data.completions) ? data.completions : {},
                 moods: isPlainObject(data.moods) ? data.moods : {},
                 sleep: isPlainObject(data.sleep) ? data.sleep : {}
-            };
+            });
         } catch (e) {
             console.error('Données corrompues, sauvegarde conservée sous une autre clé :', e);
             try { localStorage.setItem(STORAGE_KEY + '.corrupted', raw); } catch (_) { /* ignore */ }
@@ -218,7 +222,7 @@
             console.error('Sauvegarde impossible :', e);
             if (!saveWarningShown) {
                 saveWarningShown = true;
-                alert('Your data could not be saved (browser storage is unavailable or full).');
+                alert('Impossible de sauvegarder tes données (stockage du navigateur indisponible ou plein).');
             }
             return false;
         }
@@ -273,16 +277,16 @@
     }
 
     function addHabit() {
-        const name = prompt('Name of your new habit:');
+        const name = prompt('Nom de ta nouvelle habitude :');
         if (name === null) return;
         const cleanName = name.trim().slice(0, MAX_NAME_LENGTH);
         if (!cleanName) return;
-        const desc = prompt('Short description (optional):', '');
+        const desc = prompt('Courte description (facultatif) :', '');
         const today = todayKey();
         state.habits.push({
             id: 'h_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
             name: cleanName,
-            description: (desc || '').trim().slice(0, MAX_DESC_LENGTH) || 'Daily habit',
+            description: (desc || '').trim().slice(0, MAX_DESC_LENGTH) || 'Habitude quotidienne',
             icon: HABIT_ICONS[state.habits.length % HABIT_ICONS.length],
             createdAt: today,
             deletedAt: null
@@ -294,13 +298,13 @@
     function editHabit(habitId) {
         const habit = state.habits.find(h => h.id === habitId);
         if (!habit) return;
-        const name = prompt('Habit name:', habit.name);
+        const name = prompt('Nom de l’habitude :', habit.name);
         if (name === null) return;
         const cleanName = name.trim().slice(0, MAX_NAME_LENGTH);
         if (!cleanName) return;
-        const desc = prompt('Short description:', habit.description || '');
+        const desc = prompt('Courte description :', habit.description || '');
         habit.name = cleanName;
-        if (desc !== null) habit.description = desc.trim().slice(0, MAX_DESC_LENGTH) || 'Daily habit';
+        if (desc !== null) habit.description = desc.trim().slice(0, MAX_DESC_LENGTH) || 'Habitude quotidienne';
         save();
         renderAll();
     }
@@ -308,7 +312,7 @@
     function deleteHabit(habitId) {
         const habit = state.habits.find(h => h.id === habitId);
         if (!habit) return;
-        if (!confirm(`Delete "${habit.name}"?\nYour previous history will be kept.`)) return;
+        if (!confirm(`Supprimer « ${habit.name} » ?\nTon historique passé sera conservé.`)) return;
         const today = todayKey();
         if (habit.createdAt >= today) {
             // Créée aujourd'hui : elle n'a pas d'historique, on la supprime vraiment
@@ -372,8 +376,8 @@
 
     function habitRowHtml(habit, key, manage) {
         const done = isDone(habit.id, key);
-        const desc = escapeHtml(habit.description || 'Daily habit');
-        const streak = manage ? ` · ${habitStreak(habit)} ${plural(habitStreak(habit), 'day', 'days')} streak` : '';
+        const desc = escapeHtml(habit.description || 'Habitude quotidienne');
+        const streak = manage ? ` · ${habitStreak(habit)} ${plural(habitStreak(habit), 'jour', 'jours')} d’affilée` : '';
         const checkbox = `<input type="checkbox" data-action="toggle" data-id="${escapeHtml(habit.id)}" ${done ? 'checked' : ''} aria-label="Mark ${escapeHtml(habit.name)} as done">`;
 
         const right = manage
@@ -416,22 +420,22 @@
 
     function renderHeader() {
         const now = new Date();
-        setText('current-date', now.toLocaleDateString('en-US', {
+        setText('current-date', now.toLocaleDateString('fr-FR', {
             weekday: 'short', month: 'short', day: 'numeric', year: 'numeric'
         }).toUpperCase());
 
         const h = now.getHours();
-        const greeting = h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+        const greeting = h < 12 ? 'Bonjour' : h < 18 ? 'Bon après-midi' : 'Bonsoir';
         const title = document.querySelector('#home .page-heading h2');
         if (title) title.innerHTML = `${greeting}<span>.</span>`;
     }
 
     function progressMessage(pct, total) {
-        if (!total) return 'Add a habit to get started.';
-        if (pct === 0) return 'Your journey starts today.';
-        if (pct < 50) return 'Good start — keep going.';
-        if (pct < 100) return 'More than halfway there.';
-        return "Perfect day. You're 1% better.";
+        if (!total) return 'Ajoute une habitude pour commencer.';
+        if (pct === 0) return 'Ton aventure commence aujourd’hui.';
+        if (pct < 50) return 'Bon début, continue !';
+        if (pct < 100) return 'Plus de la moitié faite.';
+        return "Journée parfaite. Tu es 1 % meilleur.";
     }
 
     function renderHome() {
@@ -447,12 +451,12 @@
         setText('progress-description', progressMessage(pct, total));
         const fill = $('progress-fill');
         if (fill) fill.style.width = `${pct}%`;
-        setText('habits-count', `${done} / ${total} COMPLETED`);
+        setText('habits-count', `${done} / ${total} TERMINÉES`);
 
         // Série
         const streak = currentStreak();
         const streakEl = $('current-streak');
-        if (streakEl) streakEl.innerHTML = `${streak} <span>${plural(streak, 'day', 'days')}</span>`;
+        if (streakEl) streakEl.innerHTML = `${streak} <span>${plural(streak, 'jour', 'jours')}</span>`;
 
         // Liste des habitudes du jour
         const list = $('task-list');
@@ -470,7 +474,7 @@
             setText('today-mood-label', MOODS[mood.mood].label);
         } else {
             setText('today-mood-emoji', '☻');
-            setText('today-mood-label', 'Not recorded');
+            setText('today-mood-label', 'Non renseignée');
         }
 
         // Résumé sommeil (dernier enregistrement)
@@ -509,7 +513,7 @@
 
         const heading = document.querySelector('#habits .section-header h3');
         if (heading) {
-            heading.textContent = selectedDate === today ? 'All habits' : `All habits · ${fmtLong(selectedDate)}`;
+            heading.textContent = selectedDate === today ? 'Toutes les habitudes' : `Toutes les habitudes · ${fmtLong(selectedDate)}`;
         }
 
         renderCalendar();
@@ -525,7 +529,7 @@
             const s = dayStats(k);
             const cls = s.rate === 1 ? ' completed' : (s.rate > 0 ? ' partial' : '');
             const ring = k === selectedDate ? 'box-shadow:0 0 0 2px var(--sage);' : '';
-            const tip = s.total ? `${fmtLong(k)} — ${s.done}/${s.total} habits` : `${fmtLong(k)} — no habits tracked`;
+            const tip = s.total ? `${fmtLong(k)} — ${s.done}/${s.total} habitudes` : `${fmtLong(k)} — aucune habitude suivie`;
             return `<div class="calendar-day${cls}" data-date="${k}" role="button" tabindex="0"
                          title="${escapeHtml(tip)}" style="cursor:pointer;${ring}">${fromKey(k).getDate()}</div>`;
         }).join('');
@@ -533,7 +537,7 @@
         const range = `${fmtShort(keys[0])} – ${fmtShort(today)}, ${fromKey(today).getFullYear()}`;
         setText('calendar-month', selectedDate === today
             ? range
-            : `Viewing ${fmtLong(selectedDate)} · click today to return`);
+            : `Affichage : ${fmtLong(selectedDate)} · clique sur aujourd’hui pour revenir`);
     }
 
     /* =====================================================
@@ -558,7 +562,7 @@
     function saveMood() {
         const btn = $('save-mood-button');
         if (!selectedMood) {
-            flashButton(btn, 'Pick a mood first');
+            flashButton(btn, 'Choisis d’abord une humeur');
             return;
         }
         state.moods[todayKey()] = {
@@ -570,7 +574,7 @@
         };
         save();
         renderAll();
-        flashButton(btn, 'Saved ✓');
+        flashButton(btn, 'Enregistré ✓');
     }
 
     function renderMoodPage() {
@@ -579,7 +583,7 @@
         const keys = Object.keys(state.moods).filter(k => MOODS[state.moods[k].mood]).sort().reverse().slice(0, 14);
 
         if (!keys.length) {
-            container.innerHTML = emptyHistoryHtml('No mood recorded yet. Your check-ins will appear here.');
+            container.innerHTML = emptyHistoryHtml('Aucune humeur enregistrée. Tes bilans apparaîtront ici.');
             return;
         }
 
@@ -643,12 +647,12 @@
         const bedtime = $('bedtime').value;
         const wake = $('wake-time').value;
         if (!bedtime || !wake) {
-            flashButton(btn, 'Enter both times');
+            flashButton(btn, 'Renseigne les deux heures');
             return;
         }
         const minutes = sleepMinutes(bedtime, wake);
         if (minutes === null) {
-            flashButton(btn, "Times can't be identical");
+            flashButton(btn, "Les heures ne peuvent pas être identiques");
             return;
         }
         state.sleep[todayKey()] = {
@@ -660,7 +664,7 @@
         };
         save();
         renderAll();
-        flashButton(btn, 'Saved ✓');
+        flashButton(btn, 'Enregistré ✓');
     }
 
     function renderSleepPage() {
@@ -677,7 +681,7 @@
         const keys = Object.keys(state.sleep).sort().reverse().slice(0, 14);
 
         if (!keys.length) {
-            container.innerHTML = emptyHistoryHtml('No sleep recorded yet. Your nights will appear here.');
+            container.innerHTML = emptyHistoryHtml('Aucun sommeil enregistré. Tes nuits apparaîtront ici.');
             return;
         }
 
@@ -705,7 +709,7 @@
 
         setText('overall-success', `${all.rate === null ? 0 : Math.round(all.rate * 100)}%`);
         setText('total-completions', String(all.done));
-        setText('best-streak', `${best} ${plural(best, 'day', 'days')}`);
+        setText('best-streak', `${best} ${plural(best, 'jour', 'jours')}`);
 
         const container = $('habit-statistics');
         if (!container) return;
@@ -719,7 +723,7 @@
         }).sort((a, b) => b.rate - a.rate);
 
         if (!rows.length) {
-            container.innerHTML = emptyHistoryHtml('No habits to analyse yet.');
+            container.innerHTML = emptyHistoryHtml('Aucune habitude à analyser.');
             return;
         }
 
@@ -729,7 +733,7 @@
                 <div class="history-item">
                     <div style="min-width:0;flex:1.2;">
                         <strong>${escapeHtml(r.habit.icon)} ${escapeHtml(r.habit.name)}</strong>
-                        <span style="display:block;margin-top:5px;">${r.done}/${r.possible} days · ${r.streak} ${plural(r.streak, 'day', 'days')} streak</span>
+                        <span style="display:block;margin-top:5px;">${r.done}/${r.possible} jours · ${r.streak} ${plural(r.streak, 'jour', 'jours')} d’affilée</span>
                     </div>
                     <div style="flex:1;min-width:60px;">
                         <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
@@ -819,7 +823,7 @@
             data: {
                 labels: keys.map(fmtWeekday),
                 datasets: [{
-                    label: 'Completion',
+                    label: 'Réussite',
                     data: keys.map(k => pctOrNull(dayStats(k).rate)),
                     backgroundColor: keys.map(k => (k === today ? COLORS.sage : COLORS.sageMid)),
                     borderRadius: 7,
@@ -828,7 +832,7 @@
             },
             options: baseOptions({
                 yMin: 0, yMax: 100, yStep: 25, yTick: percentTick, maxXTicks: 7,
-                tooltipCallbacks: { label: c => (c.raw === null ? 'No habits tracked' : `${c.raw}% completed`) }
+                tooltipCallbacks: { label: c => (c.raw === null ? 'Aucune habitude suivie' : `${c.raw}% réalisé`) }
             })
         });
     }
@@ -840,7 +844,7 @@
             data: {
                 labels: keys.map(fmtShort),
                 datasets: [{
-                    label: 'Mood',
+                    label: 'Humeur',
                     data: keys.map(k => (state.moods[k] && MOODS[state.moods[k].mood] ? MOODS[state.moods[k].mood].value : null)),
                     borderColor: COLORS.sage,
                     backgroundColor: COLORS.sageSoft,
@@ -871,7 +875,7 @@
                 datasets: [
                     {
                         type: 'bar',
-                        label: 'Sleep',
+                        label: 'Sommeil',
                         data: keys.map(k => (state.sleep[k] ? Math.round((state.sleep[k].minutes / 60) * 100) / 100 : null)),
                         backgroundColor: COLORS.sageMid,
                         borderRadius: 6,
@@ -880,7 +884,7 @@
                     },
                     {
                         type: 'line',
-                        label: 'Goal',
+                        label: 'Objectif',
                         data: keys.map(() => SLEEP_GOAL_HOURS),
                         borderColor: COLORS.warning,
                         borderDash: [5, 5],
@@ -901,7 +905,7 @@
             data: {
                 labels: keys.map(fmtShort),
                 datasets: [{
-                    label: 'Completion',
+                    label: 'Réussite',
                     data: keys.map(k => pctOrNull(dayStats(k).rate)),
                     borderColor: COLORS.sage,
                     backgroundColor: COLORS.sageSoft,
@@ -914,7 +918,7 @@
             },
             options: baseOptions({
                 yMin: 0, yMax: 100, yStep: 25, yTick: percentTick,
-                tooltipCallbacks: { label: c => (c.raw === null ? 'No habits tracked' : `${c.raw}% completed`) }
+                tooltipCallbacks: { label: c => (c.raw === null ? 'Aucune habitude suivie' : `${c.raw}% réalisé`) }
             })
         });
     }
@@ -928,7 +932,7 @@
         });
         const total = counts.reduce((a, b) => a + b, 0);
 
-        const labels = total ? keys.map(k => `${MOODS[k].emoji} ${MOODS[k].label}`) : ['No data yet'];
+        const labels = total ? keys.map(k => `${MOODS[k].emoji} ${MOODS[k].label}`) : ['Pas encore de données'];
         const data = total ? counts : [1];
         const colors = total
             ? [COLORS.sage, COLORS.sageDark, COLORS.warning, '#B89B86', COLORS.danger]
@@ -954,7 +958,7 @@
                         backgroundColor: '#222820',
                         borderColor: '#343C33',
                         borderWidth: 1,
-                        callbacks: { label: c => ` ${c.label}: ${c.raw} ${plural(c.raw, 'day', 'days')}` }
+                        callbacks: { label: c => ` ${c.label}: ${c.raw} ${plural(c.raw, 'jour', 'jours')}` }
                     }
                 }
             }
@@ -991,7 +995,7 @@
                 labels: keys.map(fmtShort),
                 datasets: [
                     {
-                        label: 'Bedtime',
+                        label: 'Coucher',
                         data: bedHours,
                         borderColor: COLORS.sage,
                         backgroundColor: COLORS.sage,
@@ -1000,7 +1004,7 @@
                         spanGaps: true
                     },
                     {
-                        label: 'Wake up',
+                        label: 'Réveil',
                         data: wakeHours,
                         borderColor: COLORS.warning,
                         backgroundColor: COLORS.warning,
